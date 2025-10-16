@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Day Report | Training</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="particles"></canvas>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-links">
+      <div class="logo-left">
+        <img src="logo.png" style="width: 75px; height: 75px;">
+      </div>
+      <div class="stat-card home-card">
+        <a href="index.html" class="home-link">Home</a>
+      </div>
+      <div class="logo-right">
+        <img src="company.png" style="width: 50px; height: 50px;">
+      </div>
+    </div>
+  </nav>
+  <hr class="hr">
+
+  <section class="certificate-section">
+    <h1 class="tag" id="dayTitle">Day Report</h1>
+    <br><br>
+    <div class="certificate-cards">
+      <div class="card">
+        <h2 id="pdfTitle">PDF Preview</h2>
+        <br>
+        <iframe id="pdfFrame" width="800" height="600" 
+                style="border-radius: 15px; border: none;"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Read the query string from the URL (after ?)
+    const query = window.location.search.substring(1);  // e.g. "Day5.pdf"
+
+    if (query) {
+      // Build full path to your PDF folder
+      const pdfPath = `daypages/${query}`;
+      
+      // Set iframe source
+      document.getElementById("pdfFrame").src = pdfPath;
+      
+      // Update the titles dynamically
+      const dayName = query.replace('.pdf', '').replace('%20', ' ');
+      document.getElementById("dayTitle").textContent = `${dayName} Report`;
+      document.getElementById("pdfTitle").textContent = `${dayName} PDF`;
+    } else {
+      document.getElementById("pdfFrame").src = "";
+      document.getElementById("dayTitle").textContent = "No PDF Selected";
+      document.getElementById("pdfTitle").textContent = "";
+    }
+  </script>
+</body>
+</html>
